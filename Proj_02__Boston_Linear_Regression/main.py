@@ -3,8 +3,9 @@ from sklearn.model_selection import train_test_split
 from sklearn.metrics import mean_squared_error
 from sklearn.metrics import r2_score
 import pandas as pd
+import os
 
-BosData = pd.read_csv('BostonHousing.csv')
+BosData = pd.read_csv(os.path.join(os.path.dirname(__file__), 'BostonHousing.csv'))
 X = BosData.iloc[:,0:11]
 y = BosData.iloc[:, 13] # MEDV: Median value of owner-occupied homes in $1000s
 
